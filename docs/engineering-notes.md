@@ -63,12 +63,12 @@
 
 ## 5. P2 验收记录（2026-11-04，ALL PASS）
 
-`node tools/verify-p2.mjs` 对 `https://example-home.duckdns.org:8445` 逐项检查：
+`node tools/verify-p2.mjs` 对 `https://<子域名>.duckdns.org:8445` 逐项检查：
 
 | 项 | 结果 | 说明 |
 |---|---|---|
 | ALPN | h2 | 74 个 client bundle 走单连接多路复用 |
-| 证书 | 与磁盘一致，CN=example-home | `$DSH_HOME\dsh-ipv6-gate\certs` |
+| 证书 | 与磁盘一致，CN=<子域名> | `$DSH_HOME\dsh-ipv6-gate\certs` |
 | 剩余天数 | 90 | <30 天自动续期 + setSecureContext 热更新 |
 | 登录链路 | 200→303(token)→303(dsh-auth)→200 首页 | 与 P1.5 相同 |
 | 缓存头 | `public, max-age=31536000, immutable` | 带哈希 assets 与 /plugins/*/client.js |

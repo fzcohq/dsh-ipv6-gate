@@ -1,4 +1,4 @@
-// 集成测试：起假上游 + 起网关，走完整认证/反代流程（node 内建 fetch）
+﻿// 集成测试：起假上游 + 起网关，走完整认证/反代流程（node 内建 fetch）
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';

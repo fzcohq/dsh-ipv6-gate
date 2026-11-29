@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseStableIpv6 } from '../lib/addr.js';
 
-// 真实 ipconfig 输出片段（2026-11-04 本机捕获）
+// ipconfig 输出样例（结构与真实 Windows 输出一致，地址已脱敏）
 const REAL_OUTPUT = `Wireless LAN adapter Wi-Fi:
 
    Connection-specific DNS Suffix  . :
@@ -12,7 +12,7 @@ const REAL_OUTPUT = `Wireless LAN adapter Wi-Fi:
    Link-local IPv6 Address . . . . . : fe80::1%19
    IPv4 Address. . . . . . . . . . . : 192.168.1.100`;
 
-test('真实输出：选第一个稳定全球单播（跳过 Temporary 与 fe80）', () => {
+test('样例输出：选第一个稳定全球单播（跳过 Temporary 与 fe80）', () => {
   assert.equal(parseStableIpv6(REAL_OUTPUT), '240e:1:2:3::abcd');
 });
 
