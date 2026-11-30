@@ -1,4 +1,4 @@
-﻿// 集成测试：起假上游 + 起网关，走完整认证/反代流程（node 内建 fetch）
+// 集成测试：起假上游 + 起网关，走完整认证/反代流程（node 内建 fetch）
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -218,7 +218,8 @@ test('透明续登：上游 401 且为文档导航时 303 到 token URL（且不
       redirect: 'manual',
     });
     assert.equal(res.status, 303);
-    assert.equal(res.headers.get('location'), './');
+    // 网关把 './' 改写成带随机参数的 URL，强制穿透浏览器缓存（旧页面会卡在「重新连接中」）
+    assert.match(res.headers.get('location'), /^\/\?_g=/);
     assert.match(res.headers.getSetCookie()[0], /dsh-auth-x=/);
   } finally {
     gate.server.close();
