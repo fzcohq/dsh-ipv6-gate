@@ -54,6 +54,30 @@ test('进程重启（换 sessionKey）后旧 cookie 失效', () => {
   assert.equal(a2.isAuthenticated(oldCookie), false);
 });
 
+test('持久化 sessionKey：重启后 cookie 仍然有效', () => {
+  const key = 'c'.repeat(32);
+  const before = createAuth({ pin: 'abcd2345', sessionKey: key });
+  const after = createAuth({ pin: 'abcd2345', sessionKey: key });
+  assert.equal(before.cookieValue(), after.cookieValue());
+  const cookie = { headers: { cookie: `gate_token=${before.cookieValue()}` } };
+  assert.equal(after.isAuthenticated(cookie), true);
+});
+
+test('updatePin 可同时传入持久化的新 sessionKey', () => {
+  const a = createAuth({ pin: 'abcd2345', sessionKey: 'd'.repeat(32) });
+  const old = a.cookieValue();
+  a.updatePin('newpin99', 'e'.repeat(32));
+  assert.notEqual(a.cookieValue(), old);
+  assert.equal(a.cookieValue(), createAuth({ pin: 'newpin99', sessionKey: 'e'.repeat(32) }).cookieValue());
+});
+
+test('cookieHeader 使用自定义 cookie 名（双通道互不覆盖）', () => {
+  const a = createAuth({ pin: 'abcd2345', cookieName: 'gate_token_https' });
+  assert.match(a.cookieHeader({ secure: true }), /^gate_token_https=/);
+  const req = { headers: { cookie: `gate_token_https=${a.cookieValue()}` } };
+  assert.equal(a.isAuthenticated(req), true);
+});
+
 test('cookieHeader 含安全属性', () => {
   const a = createAuth({ pin: 'abcd2345' });
   const h = a.cookieHeader({ secure: true });
